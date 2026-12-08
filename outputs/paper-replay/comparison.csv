@@ -1,0 +1,93 @@
+Method,State / action,Sweep / pass / update,Paper result,Program result,Difference,Explanation
+Input,D,Dealer card,8,6,-2,Copy error in the paper state table.
+Model,A / stick,Fit,Unobserved,Unobserved,0,No samples.
+Model,A / hit → B,Fit,"2, 0.666666666667, 0","2, 0.666666666667, 0","0, 0, 0","Count, probability, mean reward."
+Model,A / hit → END,Fit,"1, 0.333333333333, -1","1, 0.333333333333, -1","0, 0, 0","Count, probability, mean reward."
+Model,B / stick → END,Fit,"2, 1, 0","2, 1, 0","0, 0, 0","Count, probability, mean reward."
+Model,B / hit,Fit,Unobserved,Unobserved,0,No samples.
+Model,C / stick,Fit,Unobserved,Unobserved,0,No samples.
+Model,C / hit → D,Fit,"1, 1, 0","1, 1, 0","0, 0, 0","Count, probability, mean reward."
+Model,D / stick,Fit,Unobserved,Unobserved,0,No samples.
+Model,D / hit → E,Fit,"1, 1, 0","1, 1, 0","0, 0, 0","Count, probability, mean reward."
+Model,E / stick → END,Fit,"1, 1, 0","1, 1, 0","0, 0, 0","Count, probability, mean reward."
+Model,E / hit,Fit,Unobserved,Unobserved,0,No samples.
+Model,A,Sweep 1,-0.333333333333,-0.333333333333,0,Uses the last sweep.
+Model,B,Sweep 1,0,0,0,Uses the last sweep.
+Model,C,Sweep 1,0,0,0,Uses the last sweep.
+Model,D,Sweep 1,0,0,0,Uses the last sweep.
+Model,E,Sweep 1,0,0,0,Uses the last sweep.
+Model,A,Sweep 2,-0.333333333333,-0.333333333333,0,Uses the last sweep.
+Model,B,Sweep 2,0,0,0,Uses the last sweep.
+Model,C,Sweep 2,0,0,0,Uses the last sweep.
+Model,D,Sweep 2,0,0,0,Uses the last sweep.
+Model,E,Sweep 2,0,0,0,Uses the last sweep.
+Monte Carlo,A,"Game 1, step 1",1,1,0,Return for this visit.
+Monte Carlo,B,"Game 1, step 2",1,1,0,Return for this visit.
+Monte Carlo,A,"Game 2, step 1",-1,-1,0,Return for this visit.
+Monte Carlo,C,"Game 3, step 1",0,0,0,Return for this visit.
+Monte Carlo,D,"Game 3, step 2",0,0,0,Return for this visit.
+Monte Carlo,E,"Game 3, step 3",0,0,0,Return for this visit.
+Monte Carlo,A,"Game 4, step 1",-1,-1,0,Return for this visit.
+Monte Carlo,B,"Game 4, step 2",-1,-1,0,Return for this visit.
+Monte Carlo,A,Pass 1 final,"3, -0.333333333333","3, -0.333333333333","0, 0","Visit count, mean return."
+Monte Carlo,B,Pass 1 final,"2, 0","2, 0","0, 0","Visit count, mean return."
+Monte Carlo,C,Pass 1 final,"1, 0","1, 0","0, 0","Visit count, mean return."
+Monte Carlo,D,Pass 1 final,"1, 0","1, 0","0, 0","Visit count, mean return."
+Monte Carlo,E,Pass 1 final,"1, 0","1, 0","0, 0","Visit count, mean return."
+TD(0),A,"Pass 1, game 1, step 1","0, 0, 0, 0, 0","0, 0, 0, 0, 0","0, 0, 0, 0, 0","Old, reward, next, target, new."
+TD(0),B,"Pass 1, game 1, step 2","0, 1, 0, 1, 0.1","0, 1, 0, 1, 0.1","0, 0, 0, 0, 0","Old, reward, next, target, new."
+TD(0),A,"Pass 1, game 2, step 1","0, -1, 0, -1, -0.1","0, -1, 0, -1, -0.1","0, 0, 0, 0, 0","Old, reward, next, target, new."
+TD(0),C,"Pass 1, game 3, step 1","0, 0, 0, 0, 0","0, 0, 0, 0, 0","0, 0, 0, 0, 0","Old, reward, next, target, new."
+TD(0),D,"Pass 1, game 3, step 2","0, 0, 0, 0, 0","0, 0, 0, 0, 0","0, 0, 0, 0, 0","Old, reward, next, target, new."
+TD(0),E,"Pass 1, game 3, step 3","0, 0, 0, 0, 0","0, 0, 0, 0, 0","0, 0, 0, 0, 0","Old, reward, next, target, new."
+TD(0),A,"Pass 1, game 4, step 1","-0.1, 0, 0.1, 0.1, -0.08","-0.1, 0, 0.1, 0.1, -0.08","0, 0, 0, 0, 0","Old, reward, next, target, new."
+TD(0),B,"Pass 1, game 4, step 2","0.1, -1, 0, -1, -0.01","0.1, -1, 0, -1, -0.01","0, 0, 0, 0, 0","Old, reward, next, target, new."
+TD(0),A,Pass 1 final,-0.08,-0.08,0,State value.
+TD(0),B,Pass 1 final,-0.01,-0.01,0,State value.
+TD(0),C,Pass 1 final,0,0,0,State value.
+TD(0),D,Pass 1 final,0,0,0,State value.
+TD(0),E,Pass 1 final,0,0,0,State value.
+TD(0),A,"Pass 2, game 1, step 1","-0.08, 0, -0.01, -0.01, -0.073","-0.08, 0, -0.01, -0.01, -0.073","0, 0, 0, 0, 0","Old, reward, next, target, new."
+TD(0),B,"Pass 2, game 1, step 2","-0.01, 1, 0, 1, 0.091","-0.01, 1, 0, 1, 0.091","0, 0, 0, 0, 0","Old, reward, next, target, new."
+TD(0),A,"Pass 2, game 2, step 1","-0.073, -1, 0, -1, -0.1657","-0.073, -1, 0, -1, -0.1657","0, 0, 0, 0, 0","Old, reward, next, target, new."
+TD(0),C,"Pass 2, game 3, step 1","0, 0, 0, 0, 0","0, 0, 0, 0, 0","0, 0, 0, 0, 0","Old, reward, next, target, new."
+TD(0),D,"Pass 2, game 3, step 2","0, 0, 0, 0, 0","0, 0, 0, 0, 0","0, 0, 0, 0, 0","Old, reward, next, target, new."
+TD(0),E,"Pass 2, game 3, step 3","0, 0, 0, 0, 0","0, 0, 0, 0, 0","0, 0, 0, 0, 0","Old, reward, next, target, new."
+TD(0),A,"Pass 2, game 4, step 1","-0.1657, 0, 0.091, 0.091, -0.14003","-0.1657, 0, 0.091, 0.091, -0.14003","0, 0, 0, 0, 0","Old, reward, next, target, new."
+TD(0),B,"Pass 2, game 4, step 2","0.091, -1, 0, -1, -0.0181","0.091, -1, 0, -1, -0.0181","0, 0, 0, 0, 0","Old, reward, next, target, new."
+TD(0),A,Pass 2 final,-0.14003,-0.14003,0,State value.
+TD(0),B,Pass 2 final,-0.0181,-0.0181,0,State value.
+TD(0),C,Pass 2 final,0,0,0,State value.
+TD(0),D,Pass 2 final,0,0,0,State value.
+TD(0),E,Pass 2 final,0,0,0,State value.
+Q-learning,A / hit,"Pass 1, game 1, step 1","0, 0, 0, 0, 0","0, 0, 0, 0, 0","0, 0, 0, 0, 0","Old, reward, next, target, new."
+Q-learning,B / stick,"Pass 1, game 1, step 2","0, 1, 0, 1, 0.1","0, 1, 0, 1, 0.1","0, 0, 0, 0, 0","Old, reward, next, target, new."
+Q-learning,A / hit,"Pass 1, game 2, step 1","0, -1, 0, -1, -0.1","0, -1, 0, -1, -0.1","0, 0, 0, 0, 0","Old, reward, next, target, new."
+Q-learning,C / hit,"Pass 1, game 3, step 1","0, 0, 0, 0, 0","0, 0, 0, 0, 0","0, 0, 0, 0, 0","Old, reward, next, target, new."
+Q-learning,D / hit,"Pass 1, game 3, step 2","0, 0, 0, 0, 0","0, 0, 0, 0, 0","0, 0, 0, 0, 0","Old, reward, next, target, new."
+Q-learning,E / stick,"Pass 1, game 3, step 3","0, 0, 0, 0, 0","0, 0, 0, 0, 0","0, 0, 0, 0, 0","Old, reward, next, target, new."
+Q-learning,A / hit,"Pass 1, game 4, step 1","-0.1, 0, 0.1, 0.1, -0.08","-0.1, 0, 0.1, 0.1, -0.08","0, 0, 0, 0, 0","Old, reward, next, target, new."
+Q-learning,B / stick,"Pass 1, game 4, step 2","0.1, -1, 0, -1, 0.01","0.1, -1, 0, -1, -0.01","0, 0, 0, 0, -0.02","Old, reward, next, target, new. The paper misses the minus sign in the last number."
+Q-learning,A / hit,"Pass 2, game 1, step 1","-0.08, 0, 0, 0, -0.072","-0.08, 0, 0, 0, -0.072","0, 0, 0, 0, 0","Old, reward, next, target, new."
+Q-learning,B / stick,"Pass 2, game 1, step 2","-0.01, 1, 0, 1, 0.091","-0.01, 1, 0, 1, 0.091","0, 0, 0, 0, 0","Old, reward, next, target, new."
+Q-learning,A / hit,"Pass 2, game 2, step 1","-0.072, -1, 0, -1, -0.1648","-0.072, -1, 0, -1, -0.1648","0, 0, 0, 0, 0","Old, reward, next, target, new."
+Q-learning,C / hit,"Pass 2, game 3, step 1","0, 0, 0, 0, 0","0, 0, 0, 0, 0","0, 0, 0, 0, 0","Old, reward, next, target, new."
+Q-learning,D / hit,"Pass 2, game 3, step 2","0, 0, 0, 0, 0","0, 0, 0, 0, 0","0, 0, 0, 0, 0","Old, reward, next, target, new."
+Q-learning,E / stick,"Pass 2, game 3, step 3","0, 0, 0, 0, 0","0, 0, 0, 0, 0","0, 0, 0, 0, 0","Old, reward, next, target, new."
+Q-learning,A / hit,"Pass 2, game 4, step 1","-0.1648, 0, 0.091, 0.091, -0.13922","-0.1648, 0, 0.091, 0.091, -0.13922","0, 0, 0, 0, 0","Old, reward, next, target, new."
+Q-learning,B / stick,"Pass 2, game 4, step 2","0.091, -1, 0, -1, -0.0181","0.091, -1, 0, -1, -0.0181","0, 0, 0, 0, 0","Old, reward, next, target, new."
+Q-learning,A / stick,Pass 2 final,0,0,0,Initial zero. No visits.
+Q-learning,A / hit,Pass 2 final,-0.13922,-0.13922,0,Action value.
+Q-learning,A,Greedy after pass 2,stick,stick,0,Both actions stay in the comparison.
+Q-learning,B / stick,Pass 2 final,-0.0181,-0.0181,0,Action value.
+Q-learning,B / hit,Pass 2 final,0,0,0,Initial zero. No visits.
+Q-learning,B,Greedy after pass 2,hit,hit,0,Both actions stay in the comparison.
+Q-learning,C / stick,Pass 2 final,0,0,0,Initial zero. No visits.
+Q-learning,C / hit,Pass 2 final,0,0,0,Action value.
+Q-learning,C,Greedy after pass 2,stick/hit,stick/hit,0,Both actions stay in the comparison.
+Q-learning,D / stick,Pass 2 final,0,0,0,Initial zero. No visits.
+Q-learning,D / hit,Pass 2 final,0,0,0,Action value.
+Q-learning,D,Greedy after pass 2,stick/hit,stick/hit,0,Both actions stay in the comparison.
+Q-learning,E / stick,Pass 2 final,0,0,0,Action value.
+Q-learning,E / hit,Pass 2 final,0,0,0,Initial zero. No visits.
+Q-learning,E,Greedy after pass 2,stick/hit,stick/hit,0,Both actions stay in the comparison.

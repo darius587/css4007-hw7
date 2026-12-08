@@ -1,0 +1,17 @@
+test_action_limit_and_truncation_are_not_terminal_rewards (test_homework.GameTests.test_action_limit_and_truncation_are_not_terminal_rewards) ... ok
+test_learner_updates_before_the_next_action (test_homework.GameTests.test_learner_updates_before_the_next_action) ... ok
+test_real_blackjack_repeats_with_same_seed (test_homework.GameTests.test_real_blackjack_repeats_with_same_seed) ... ok
+test_seed_once_and_convert_terminal_observation (test_homework.GameTests.test_seed_once_and_convert_terminal_observation) ... ok
+test_every_visit_counts_repeated_state (test_homework.LearnerTests.test_every_visit_counts_repeated_state) ... ok
+test_missing_successor_propagates_through_model (test_homework.LearnerTests.test_missing_successor_propagates_through_model) ... ok
+test_model_is_synchronous_and_uses_fixed_policy (test_homework.LearnerTests.test_model_is_synchronous_and_uses_fixed_policy) ... ok
+test_model_probabilities_and_mean_rewards (test_homework.LearnerTests.test_model_probabilities_and_mean_rewards) ... ok
+test_paper_matches_except_written_corrections (test_homework.LearnerTests.test_paper_matches_except_written_corrections) ... ok
+test_q_uses_both_actions_including_initial_zero (test_homework.LearnerTests.test_q_uses_both_actions_including_initial_zero) ... ok
+test_seeded_ties_and_exploration (test_homework.LearnerTests.test_seeded_ties_and_exploration) ... ok
+test_td_online_and_terminal (test_homework.LearnerTests.test_td_online_and_terminal) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.023s
+
+OK

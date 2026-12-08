@@ -1,0 +1,18 @@
+Part B paper corrections
+
+1. photo_09.jpg, right page, row D.
+   The dealer card in the state table says 8. It should be 6.
+   D is (17, 6, 0). The dealer shows 6 in all four games.
+   The numbers in the updates are the same because the paper uses label D.
+
+2. photo_13.jpg, right page, Q-learning, pass 1, last row (game 4, step 2).
+   The last number misses a minus sign. The correct calculation is
+   Q(B, stick) = 0.1 + 0.1 * (-1 - 0.1) = -0.01.
+   The next pass already uses -0.01. Its first update uses
+   max(Q(B, stick), Q(B, hit)) = max(-0.01, 0) = 0.
+   The final Q-values and greedy actions stay the same.
+
+3. photo_12.jpg, right page, TD(0), pass 2, last row.
+   The number in parentheses is written to two decimal places.
+   With all digits it is -1 - 0.091 = -1.091.
+   The final value on paper is correct: 0.091 + 0.1 * (-1.091) = -0.0181.
